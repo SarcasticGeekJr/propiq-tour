@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropIQ — AI Sales Intelligence for Real Estate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0F1117;
+    --ink-mid: #2A2E3A;
+    --ink-soft: #5A6070;
+    --ink-faint: #9BA3AF;
+    --surface: #FFFFFF;
+    --surface-warm: #F7F6F3;
+    --surface-card: #FAFAF9;
+    --rule: #E8E6E1;
+    --accent: #1B4BFF;
+    --accent-dim: rgba(27,75,255,0.08);
+    --accent-glow: rgba(27,75,255,0.15);
+    --now: #0E9E5B;
+    --now-dim: rgba(14,158,91,0.1);
+    --future: #9B59F6;
+    --future-dim: rgba(155,89,246,0.1);
+    --warn: #E86A2B;
+    --warn-dim: rgba(232,106,43,0.1);
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+    --shadow-lift: 0 4px 12px rgba(0,0,0,0.08), 0 16px 40px rgba(0,0,0,0.06);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--surface);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 15px;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 32px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.15s;
+  }
+
+  .nav-links a:hover {
+    color: var(--ink);
+    background: var(--surface-warm);
+  }
+
+  .nav-links a.active { color: var(--accent); background: var(--accent-dim); }
+
+  /* SECTIONS */
+  section {
+    padding: 100px 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  section:first-of-type { padding-top: 140px; }
+
+  /* HERO */
+  .hero {
+    padding-top: 160px;
+    padding-bottom: 80px;
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--now-dim);
+    color: var(--now);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+
+  .hero-eyebrow-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--now);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 6vw, 68px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 560px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-decoration: none;
+    border: none;
+    font-family: var(--font-body);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 2px 8px rgba(27,75,255,0.3);
+  }
+
+  .btn-primary:hover {
+    background: #0f39e0;
+    box-shadow: 0 4px 16px rgba(27,75,255,0.4);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1px solid var(--rule);
+  }
+
+  .btn-ghost:hover {
+    color: var(--ink);
+    border-color: var(--ink-mid);
+    background: var(--surface-warm);
+  }
+
+  /* VISUAL DEMO — WhatsApp flow */
+  .demo-strip {
+    background: var(--surface-warm);
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+    padding: 32px;
+    margin: 60px auto;
+    max-width: 1100px;
+  }
+
+  .demo-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 20px;
+  }
+
+  .demo-phones {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 700px) {
+    .demo-phones { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+
+  .phone-mockup {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--rule);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .phone-header {
+    background: var(--ink);
+    color: white;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .wa-dot { width: 8px; height: 8px; border-radius: 50%; background: #25D366; }
+
+  .phone-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+
+  .chat-bubble {
+    max-width: 85%;
+    padding: 9px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .bubble-buyer {
+    background: #DCF8C6;
+    align-self: flex-end;
+    border-radius: 10px 10px 2px 10px;
+    color: #1a1a1a;
+  }
+
+  .bubble-ai {
+    background: white;
+    border: 1px solid var(--rule);
+    align-self: flex-start;
+    border-radius: 10px 10px 10px 2px;
+    color: var(--ink-mid);
+  }
+
+  .bubble-tag {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 3px;
+  }
+
+  .phone-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: var(--ink-faint);
+    padding-top: 24px;
+  }
+
+  /* SECTION HEADERS */
+  .section-header { margin-bottom: 48px; }
+
+  .section-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 3.5vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+
+  .section-sub {
+    font-size: 16px;
+    color: var(--ink-soft);
+    max-width: 540px;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* TAB SYSTEM */
+  .tabs-wrapper { }
+
+  .tabs-nav {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 40px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tabs-nav::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    border: none;
+    background: none;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.15s;
+    font-family: var(--font-body);
+  }
+
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+  .tab-panel.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* FEATURE GRID */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .feature-card {
+    background: var(--surface-card);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card:hover {
+    box-shadow: var(--shadow-lift);
+    border-color: rgba(27,75,255,0.2);
+    transform: translateY(-2px);
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .feature-card:hover::before { opacity: 1; }
+
+  .feature-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 18px;
+    background: var(--accent-dim);
+  }
+
+  .feature-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .feature-desc {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+
+  .badge-now { background: var(--now-dim); color: var(--now); }
+  .badge-next { background: var(--warn-dim); color: var(--warn); }
+  .badge-future { background: var(--future-dim); color: var(--future); }
+
+  /* FLOW DIAGRAM */
+  .flow-diagram {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    overflow-x: auto;
+    padding: 24px 0;
+    scrollbar-width: thin;
+  }
+
+  .flow-step {
+    flex: 0 0 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .flow-step-box {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 16px 12px;
+    width: 140px;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    transition: all 0.2s;
+  }
+
+  .flow-step-box:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .flow-icon { font-size: 24px; margin-bottom: 8px; }
+
+  .flow-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .flow-connector {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding-top: 28px;
+    color: var(--ink-faint);
+    font-size: 18px;
+  }
+
+  /* ROADMAP */
+  .roadmap-timeline {
+    position: relative;
+    padding-left: 28px;
+  }
+
+  .roadmap-timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--now), var(--accent), var(--future));
+  }
+
+  .roadmap-item {
+    position: relative;
+    margin-bottom: 36px;
+  }
+
+  .roadmap-dot {
+    position: absolute;
+    left: -28px; top: 4px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px currentColor;
+  }
+
+  .roadmap-dot.now { color: var(--now); background: var(--now); }
+  .roadmap-dot.next { color: var(--accent); background: var(--accent); }
+  .roadmap-dot.future { color: var(--future); background: var(--future); }
+
+  .roadmap-phase {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .roadmap-phase.now { color: var(--now); }
+  .roadmap-phase.next { color: var(--accent); }
+  .roadmap-phase.future { color: var(--future); }
+
+  .roadmap-title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+
+  .roadmap-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .roadmap-chip {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    background: var(--surface-warm);
+    border: 1px solid var(--rule);
+    color: var(--ink-soft);
+  }
+
+  /* AI DEMO INTERACTIVE */
+  .ai-demo-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  @media (max-width: 700px) { .ai-demo-wrapper { grid-template-columns: 1fr; } }
+
+  .ai-profile-card {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .ai-profile-header {
+    background: var(--ink);
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ai-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .ai-profile-name { font-weight: 600; font-size: 15px; }
+  .ai-profile-meta { font-size: 12px; opacity: 0.6; margin-top: 1px; }
+
+  .ai-profile-body { padding: 20px; }
+
+  .ai-field { margin-bottom: 14px; }
+
+  .ai-field-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 4px;
+  }
+
+  .ai-field-value {
+    font-size: 14px;
+    color: var(--ink-mid);
+    font-weight: 500;
+  }
+
+  .ai-confidence {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .ai-confidence-bar {
+    flex: 1;
+    height: 4px;
+    background: var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .ai-confidence-fill {
+    height: 100%;
+    background: var(--now);
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  .ai-confidence-label { font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
+
+  .ai-matches-card {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .ai-matches-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .ai-matches-title {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .ai-matches-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+
+  .match-item {
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .match-item:hover {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .match-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .match-name { font-weight: 600; font-size: 14px; }
+
+  .match-score {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .score-bar {
+    display: flex;
+    gap: 2px;
+  }
+
+  .score-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--rule);
+  }
+
+  .score-dot.filled { background: var(--now); }
+
+  .match-why {
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  /* PRINCIPLES */
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .principle-card {
+    padding: 24px;
+    border-radius: var(--radius);
+    border: 1px solid var(--rule);
+    background: var(--surface-card);
+    transition: all 0.15s;
+  }
+
+  .principle-card:hover {
+    border-color: rgba(27,75,255,0.25);
+    background: var(--accent-dim);
+  }
+
+  .principle-num {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--rule);
+    line-height: 1;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+  }
+
+  .principle-text {
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 40px 32px;
+    font-size: 13px;
+  }
+
+  footer strong { color: white; }
+
+  /* SECTION DIVIDER */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--rule);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* STATUS BAR */
+  .status-bar {
+    background: var(--now-dim);
+    border: 1px solid rgba(14,158,91,0.2);
+    border-radius: 10px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .status-indicator {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--now);
+    flex-shrink: 0;
+    animation: pulse 2s infinite;
+  }
+
+  .status-text { font-size: 14px; color: var(--ink-mid); }
+  .status-text strong { color: var(--now); }
+
+  /* SOURCE CHIPS */
+  .source-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .source-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1px solid var(--rule);
+    background: white;
+    font-size: 13px;
+    color: var(--ink-mid);
+    font-weight: 500;
+  }
+
+  .source-chip.active {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+
+  /* SCROLL ANIMATION */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Prop<span>IQ</span></div>
+  <ul class="nav-links">
+    <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+    <li><a href="#capabilities" class="nav-link">Capabilities</a></li>
+    <li><a href="#buyer-intelligence" class="nav-link">AI Intelligence</a></li>
+    <li><a href="#roadmap" class="nav-link">Roadmap</a></li>
+    <li><a href="#principles" class="nav-link">Principles</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">
+    <div class="hero-eyebrow-dot"></div>
+    Built for Indian Real Estate CPs
+  </div>
+  <h1>Your agents sell more.<br><em>AI handles the rest.</em></h1>
+  <p class="hero-sub">PropIQ turns every WhatsApp conversation into buyer intelligence — so your team always knows who to call, what to pitch, and exactly why.</p>
+  <div class="hero-cta">
+    <a href="#how-it-works" class="btn btn-primary">See how it works ↓</a>
+    <a href="#roadmap" class="btn btn-ghost">View roadmap</a>
+  </div>
+</div>
+
+<!-- DEMO STRIP -->
+<div class="demo-strip reveal">
+  <div class="demo-label">A buyer texts in. Here is what happens next.</div>
+  <div class="demo-phones">
+
+    <div class="phone-mockup">
+      <div class="phone-header"><div class="wa-dot"></div> WhatsApp — Buyer</div>
+      <div class="phone-body">
+        <div class="chat-bubble bubble-buyer">Hi, looking for a 3BHK near OMR. Budget around 90L.</div>
+        <div class="chat-bubble bubble-ai">
+          <div class="bubble-tag">PropIQ AI</div>
+          Great! Are you looking for ready possession or is an under-construction project okay if the location fits?
+        </div>
+        <div class="chat-bubble bubble-buyer">Ready preferred but open if the project is good.</div>
+      </div>
+    </div>
+
+    <div class="phone-mockup">
+      <div class="phone-header" style="background:#1B4BFF">🧠 Buyer Intelligence Built</div>
+      <div class="phone-body" style="gap:8px">
+        <div style="font-size:12px; font-weight:600; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">AI understood from that chat</div>
+        <div class="ai-field">
+          <div class="ai-field-label">Location</div>
+          <div class="ai-field-value">OMR / Perungudi area</div>
+        </div>
+        <div class="ai-field">
+          <div class="ai-field-label">Config</div>
+          <div class="ai-field-value">3 BHK</div>
+        </div>
+        <div class="ai-field">
+          <div class="ai-field-label">Budget</div>
+          <div class="ai-field-value">Up to ₹90 lakhs</div>
+        </div>
+        <div class="ai-field">
+          <div class="ai-field-label">Possession</div>
+          <div class="ai-field-value">Ready preferred, flexible</div>
+        </div>
+        <div class="ai-confidence">
+          <div class="ai-confidence-bar"><div class="ai-confidence-fill" style="width:72%"></div></div>
+          <div class="ai-confidence-label">72% profile complete</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone-mockup">
+      <div class="phone-header" style="background:#0E9E5B">✅ Agent Gets This</div>
+      <div class="phone-body" style="gap:8px">
+        <div style="font-size:12px; font-weight:600; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Project matches ranked</div>
+        <div class="match-item">
+          <div class="match-item-header">
+            <div class="match-name">Sunrise Gardens</div>
+            <div class="match-score">
+              <div class="score-bar">
+                <div class="score-dot filled"></div>
+                <div class="score-dot filled"></div>
+                <div class="score-dot filled"></div>
+                <div class="score-dot filled"></div>
+                <div class="score-dot"></div>
+              </div>
+            </div>
+          </div>
+          <div class="match-why">Perungudi, ready possession, 3BHK from ₹82L. Matches budget and location.</div>
+        </div>
+        <div class="match-item">
+          <div class="match-item-header">
+            <div class="match-name">Green Valley</div>
+            <div class="match-score">
+              <div class="score-bar">
+                <div class="score-dot filled"></div>
+                <div class="score-dot filled"></div>
+                <div class="score-dot filled"></div>
+                <div class="score-dot"></div>
+                <div class="score-dot"></div>
+              </div>
+            </div>
+          </div>
+          <div class="match-why">Sholinganallur/ECR, under construction, 3BHK from ₹78L. Slightly further but strong value.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">How It Works</div>
+    <h2 class="section-title">Six flows. One connected system.</h2>
+    <p class="section-sub">Every buyer journey, every project update and every agent action feeds back into PropIQ's intelligence layer.</p>
+  </div>
+
+  <div class="tabs-wrapper reveal">
+    <div class="tabs-nav">
+      <button class="tab-btn active" onclick="showTab('new-buyer')">New Buyer</button>
+      <button class="tab-btn" onclick="showTab('existing-buyer')">Existing Buyer</button>
+      <button class="tab-btn" onclick="showTab('project-knowledge')">Project Knowledge</button>
+      <button class="tab-btn" onclick="showTab('agent-journey')">Agent Journey</button>
+      <button class="tab-btn" onclick="showTab('booking')">Booking</button>
+    </div>
+
+    <div id="tab-new-buyer" class="tab-panel active">
+      <div class="flow-diagram">
+        <div class="flow-step">
+          <div class="flow-step-box"><div class="flow-icon">📱</div><div class="flow-label">Buyer texts WhatsApp</div></div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-step">
+          <div class="flow-step-box"><div class="flow-icon">🔍</div><div class="flow-label">New or existing?</div></div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-step">
+          <div class="flow-step-box"><div class="flow-icon">👤</div><div class="flow-label">Lead created</div></div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-step">
+          <div class="flow-step-box" style="border-color:var(--accent)"><div class="flow-icon">🧠</div><div class="flow-label">AI builds buyer profile</div></div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-step">
+          <div class="flow-step-box"><div class="flow-icon">🏘️</div><div class="flow-label">Projects matched</div></div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-step">
+          <div class="flow-step-box" style="border-color:var(--now)"><div class="flow-icon">💬</div><div class="flow-label">AI replies on WhatsApp</div></div>
+        </div>
+      </div>
+      <div style="margin-top:24px; padding:20px; background:var(--accent-dim); border-radius:10px; border:1px solid rgba(27,75,255,0.15)">
+        <div style="font-size:13px; color:var(--ink-mid); line-height:1.7">
+          <strong>What this means for your team:</strong> The moment a new lead messages in, PropIQ creates a record, starts understanding the buyer and begins matching projects — before any agent has even seen the message. By the time your agent responds, they already have context.
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-existing-buyer" class="tab-panel">
+      <div class="flow-diagram">
+        <div class="flow-step">
+          <div class="flow-step-box"><div class="flow-icon">📱</div><div class="flow-label">Buyer messages again</div></div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-step">
+          <div class="flow-step-box"><div class="flow-icon">💾</div><div class="flow-label">Conversation stored</div></div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-step">
+          <div class="flow-step-box" style="border-color:var(--accent)"><div class="flow-icon">🔄</div><div class="flow-label">AI compares with existing profile</div></div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-step">
+          <div class="flow-step-box"><div class="flow-icon">✏️</div><div class="flow-label">Profile updated if needed</div></div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-step">
+          <div class="flow-step-box" style="border-color:var(--now)"><div class="flow-icon">🏘️</div><div class="flow-label">Project matches refreshed</div></div>
+        </div>
+      </div>
+      <div style="margin-top:24px; padding:20px; background:var(--now-dim); border-radius:10px; border:1px solid rgba(14,158,91,0.15)">
+        <div style="font-size:13px; color:var(--ink-mid); line-height:1.7">
+          <strong>AI only updates what changed.</strong> If a buyer says "actually I need 4BHK now," only the configuration field updates. Everything else stays. Every change is traceable back to the conversation that triggered it.
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-project-knowledge" class="tab-panel">
+      <div class="flow-diagram">
+        <div class="flow-step">
+          <div class="flow-step-box"><div class="flow-icon">📄</div><div class="flow-label">Upload brochure or price list</div></div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-step">
+          <div class="flow-step-box"><div class="flow-icon">🔍</div><div class="flow-label">Text extracted (OCR if needed)</div></div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-step">
+          <div class="flow-step-box" style="border-color:var(--accent)"><div class="flow-icon">🧠</div><div class="flow-label">AI structures all project data</div></div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-step">
+          <div class="flow-step-box"><div class="flow-icon">✅</div><div class="flow-label">Knowledge validated</div></div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-step">
+          <div class="flow-step-box" style="border-color:var(--now)"><div class="flow-icon">🔔</div><div class="flow-label">Agents notified of new matches</div></div>
+        </div>
+      </div>
+      <div style="margin-top:24px; padding:20px; background:var(--future-dim); border-radius:10px; border:1px solid rgba(155,89,246,0.15)">
+        <div style="font-size:13px; color:var(--ink-mid); line-height:1.7">
+          <strong>Upload once. AI remembers forever.</strong> Drop a PDF brochure into PropIQ and every future buyer conversation draws from it. Your agents never need to re-read the same document.
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-agent-journey" class="tab-panel">
+      <div class="flow-diagram">
+        <div class="flow-step">
+          <div class="flow-step-box"><div class="flow-icon">💬</div><div class="flow-label">Buyer sends message</div></div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-step">
+          <div class="flow-step-box" style="border-color:var(--accent)"><div class="flow-icon">🤖</div><div class="flow-label">AI decides: handle or escalate?</div></div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-step">
+          <div class="flow-step-box"><div class="flow-icon">🔔</div><div class="flow-label">Agent notified with full context</div></div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-step">
+          <div class="flow-step-box"><div class="flow-icon">👨‍💼</div><div class="flow-label">Agent replies with AI brief ready</div></div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-step">
+          <div class="flow-step-box" style="border-color:var(--now)"><div class="flow-icon">📊</div><div class="flow-label">Profile and matches updated</div></div>
+        </div>
+      </div>
+      <div style="margin-top:24px; padding:20px; background:var(--accent-dim); border-radius:10px; border:1px solid rgba(27,75,255,0.15)">
+        <div style="font-size:13px; color:var(--ink-mid); line-height:1.7">
+          <strong>AI handles the routine. Agents handle the relationship.</strong> Repetitive questions, basic qualification and project info get answered by AI. Your agents step in at the moments that matter.
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-booking" class="tab-panel">
+      <div class="flow-diagram">
+        <div class="flow-step">
+          <div class="flow-step-box"><div class="flow-icon">🤝</div><div class="flow-label">Buyer confirms booking</div></div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-step">
+          <div class="flow-step-box"><div class="flow-icon">✅</div><div class="flow-label">Agent confirms</div></div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-step">
+          <div class="flow-step-box" style="border-color:var(--now)"><div class="flow-icon">🏆</div><div class="flow-label">Lead marked Won</div></div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-step">
+          <div class="flow-step-box" style="border-color:var(--accent)"><div class="flow-icon">📋</div><div class="flow-label">AI generates booking summary</div></div>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-step">
+          <div class="flow-step-box"><div class="flow-icon">📦</div><div class="flow-label">Journey archived</div></div>
+        </div>
+      </div>
+      <div style="margin-top:24px; padding:20px; background:var(--now-dim); border-radius:10px; border:1px solid rgba(14,158,91,0.15)">
+        <div style="font-size:13px; color:var(--ink-mid); line-height:1.7">
+          <strong>Every closed deal teaches the system.</strong> The full conversation history, buyer profile and activity timeline gets archived as a complete sales record. Future AI coaching will use this data.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CAPABILITIES -->
+<section id="capabilities">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Capabilities</div>
+    <h2 class="section-title">What PropIQ does for you.</h2>
+    <p class="section-sub">Tap any capability to learn more. Green means it is being built now. Orange is next. Purple is on the roadmap.</p>
+  </div>
+
+  <div class="tabs-wrapper reveal">
+    <div class="tabs-nav">
+      <button class="tab-btn active" onclick="showCapTab('cap-now')">Building Now</button>
+      <button class="tab-btn" onclick="showCapTab('cap-next')">Next Up</button>
+      <button class="tab-btn" onclick="showCapTab('cap-future')">Roadmap</button>
+    </div>
+
+    <div id="cap-now" class="tab-panel active">
+      <div class="feature-grid">
+
+        <div class="feature-card" onclick="expandCard(this)">
+          <div class="badge badge-now">Live — Phase 1</div>
+          <div class="feature-icon">📱</div>
+          <div class="feature-title">WhatsApp Lead Intake</div>
+          <div class="feature-desc">Every WhatsApp message from a new buyer automatically creates a lead record. No manual data entry. No missed leads.</div>
+        </div>
+
+        <div class="feature-card" onclick="expandCard(this)">
+          <div class="badge badge-now">Live — Phase 1</div>
+          <div class="feature-icon">🧠</div>
+          <div class="feature-title">AI Buyer Profiling</div>
+          <div class="feature-desc">After every conversation, AI extracts structured buyer intelligence — location preference, budget, configuration, possession timeline and more.</div>
+        </div>
+
+        <div class="feature-card" onclick="expandCard(this)">
+          <div class="badge badge-now">Live — Phase 1</div>
+          <div class="feature-icon">📄</div>
+          <div class="feature-title">Project Knowledge Ingestion</div>
+          <div class="feature-desc">Upload any PDF brochure or price list. AI reads it once, structures all the data and reuses that knowledge forever across all buyer conversations.</div>
+        </div>
+
+        <div class="feature-card" onclick="expandCard(this)">
+          <div class="badge badge-now">Live — Phase 1</div>
+          <div class="feature-icon">🏘️</div>
+          <div class="feature-title">AI Project Matching</div>
+          <div class="feature-desc">Every buyer profile is automatically matched against your project portfolio. Matches are ranked and updated whenever new information arrives.</div>
+        </div>
+
+        <div class="feature-card" onclick="expandCard(this)">
+          <div class="badge badge-now">Live — Phase 1</div>
+          <div class="feature-icon">💬</div>
+          <div class="feature-title">AI WhatsApp Conversations</div>
+          <div class="feature-desc">AI handles routine buyer questions, asks intelligent follow-up questions to fill profile gaps, and escalates to a human agent when needed.</div>
+        </div>
+
+        <div class="feature-card" onclick="expandCard(this)">
+          <div class="badge badge-now">Live — Phase 1</div>
+          <div class="feature-icon">📊</div>
+          <div class="feature-title">Agent Dashboard</div>
+          <div class="feature-desc">A clean dashboard showing every lead, their AI-built buyer profile, top project matches and full conversation history — all in one place.</div>
+        </div>
+
+      </div>
+
+      <div style="margin-top:28px">
+        <div class="section-eyebrow" style="font-size:12px; color:var(--ink-soft)">Lead sources supported now</div>
+        <div class="source-grid">
+          <div class="source-chip active">📱 WhatsApp</div>
+          <div class="source-chip">🌐 Website Forms</div>
+          <div class="source-chip">📋 Manual Entry</div>
+          <div class="source-chip">📂 CSV Import</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="cap-next" class="tab-panel">
+      <div class="feature-grid">
+
+        <div class="feature-card" onclick="expandCard(this)">
+          <div class="badge badge-next">Coming Next</div>
+          <div class="feature-icon">🎯</div>
+          <div class="feature-title">Buyer Intelligence Score</div>
+          <div class="feature-desc">A score from 0 to 100 showing how well PropIQ understands a buyer. Tells agents exactly when enough profile data exists to make a confident recommendation.</div>
+        </div>
+
+        <div class="feature-card" onclick="expandCard(this)">
+          <div class="badge badge-next">Coming Next</div>
+          <div class="feature-icon">🔥</div>
+          <div class="feature-title">Buyer Intent Score</div>
+          <div class="feature-desc">Predicts how likely a buyer is to purchase based on their behaviour. Helps agents prioritise who to follow up with today.</div>
+        </div>
+
+        <div class="feature-card" onclick="expandCard(this)">
+          <div class="badge badge-next">Coming Next</div>
+          <div class="feature-icon">❓</div>
+          <div class="feature-title">Knowledge Gap Detection</div>
+          <div class="feature-desc">AI identifies what it does not yet know about a buyer and automatically asks the right follow-up questions to fill those gaps — purposefully, not randomly.</div>
+        </div>
+
+        <div class="feature-card" onclick="expandCard(this)">
+          <div class="badge badge-next">Coming Next</div>
+          <div class="feature-icon">📝</div>
+          <div class="feature-title">AI Conversation Summary</div>
+          <div class="feature-desc">After every significant conversation, AI auto-generates a summary covering buyer updates, decisions made, open questions and the recommended next step.</div>
+        </div>
+
+        <div class="feature-card" onclick="expandCard(this)">
+          <div class="badge badge-next">Coming Next</div>
+          <div class="feature-icon">📌</div>
+          <div class="feature-title">Task Management</div>
+          <div class="feature-desc">Activities record what happened. Tasks track what still needs to happen. Agents get a clear to-do list: callbacks, site visits, follow-ups.</div>
+        </div>
+
+        <div class="feature-card" onclick="expandCard(this)">
+          <div class="badge badge-next">Coming Next</div>
+          <div class="feature-icon">📣</div>
+          <div class="feature-title">More Lead Sources</div>
+          <div class="feature-desc">Facebook Ads, Instagram Ads, MagicBricks and 99acres integrations. Every lead channel flows into one place automatically.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="cap-future" class="tab-panel">
+      <div class="feature-grid">
+
+        <div class="feature-card" onclick="expandCard(this)">
+          <div class="badge badge-future">Roadmap</div>
+          <div class="feature-icon">🤖</div>
+          <div class="feature-title">AI Planner</div>
+          <div class="feature-desc">A reasoning layer that decides what AI should do before generating every response — answer, ask a question, recommend a project, or hand off to a human.</div>
+        </div>
+
+        <div class="feature-card" onclick="expandCard(this)">
+          <div class="badge badge-future">Roadmap</div>
+          <div class="feature-icon">📋</div>
+          <div class="feature-title">Agent Brief</div>
+          <div class="feature-desc">Before every buyer call or visit, AI prepares a one-page brief: buyer summary, top project recommendations with reasons, suggested questions and next action.</div>
+        </div>
+
+        <div class="feature-card" onclick="expandCard(this)">
+          <div class="badge badge-future">Roadmap</div>
+          <div class="feature-icon">🏋️</div>
+          <div class="feature-title">AI Agent Coach</div>
+          <div class="feature-desc">Personalised coaching for every agent based on their conversation patterns — spotting what works, flagging missed opportunities, improving conversion over time.</div>
+        </div>
+
+        <div class="feature-card" onclick="expandCard(this)">
+          <div class="badge badge-future">Roadmap</div>
+          <div class="feature-icon">🔁</div>
+          <div class="feature-title">Dynamic Buyer Matching</div>
+          <div class="feature-desc">Whenever a new project is added or an existing buyer profile updates, every buyer-project match in the system gets recalculated automatically.</div>
+        </div>
+
+        <div class="feature-card" onclick="expandCard(this)">
+          <div class="badge badge-future">Roadmap</div>
+          <div class="feature-icon">📈</div>
+          <div class="feature-title">Win/Loss Intelligence</div>
+          <div class="feature-desc">AI analyses every completed deal to identify why you win and why you lose. Surfaces patterns across your whole team — not just individual performance.</div>
+        </div>
+
+        <div class="feature-card" onclick="expandCard(this)">
+          <div class="badge badge-future">Roadmap</div>
+          <div class="feature-icon">🕰️</div>
+          <div class="feature-title">Buyer Memory Timeline</div>
+          <div class="feature-desc">A complete history of how each buyer's preferences evolved over time. AI uses this to spot trend changes early — before the buyer even asks for something different.</div>
+        </div>
+
+        <div class="feature-card" onclick="expandCard(this)">
+          <div class="badge badge-future">Roadmap</div>
+          <div class="feature-icon">🏢</div>
+          <div class="feature-title">Multi-Team Support</div>
+          <div class="feature-desc">Multiple CP firms on one PropIQ deployment. Each team gets their own secure workspace — completely isolated from others.</div>
+        </div>
+
+        <div class="feature-card" onclick="expandCard(this)">
+          <div class="badge badge-future">Roadmap</div>
+          <div class="feature-icon">💡</div>
+          <div class="feature-title">AI Recommendation Explanations</div>
+          <div class="feature-desc">Every project recommendation comes with a plain-English explanation. Agents always understand why AI suggested it — no black box decisions.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- AI INTELLIGENCE PANEL -->
+<section id="buyer-intelligence">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">AI Intelligence</div>
+    <h2 class="section-title">Every conversation builds a smarter buyer profile.</h2>
+    <p class="section-sub">PropIQ separates raw conversations from AI understanding. The chat history is evidence. The buyer profile is what the AI knows.</p>
+  </div>
+
+  <div class="ai-demo-wrapper reveal">
+    <div class="ai-profile-card">
+      <div class="ai-profile-header">
+        <div class="ai-avatar">RK</div>
+        <div>
+          <div class="ai-profile-name">Rajesh Kumar</div>
+          <div class="ai-profile-meta">Lead since 3 days ago &nbsp;·&nbsp; 4 conversations</div>
+        </div>
+      </div>
+      <div class="ai-profile-body">
+        <div class="ai-field">
+          <div class="ai-field-label">Preferred Location</div>
+          <div class="ai-field-value">OMR, Perungudi corridor</div>
+        </div>
+        <div class="ai-field">
+          <div class="ai-field-label">Configuration</div>
+          <div class="ai-field-value">3 BHK (open to 3.5 BHK)</div>
+        </div>
+        <div class="ai-field">
+          <div class="ai-field-label">Budget</div>
+          <div class="ai-field-value">₹85L – ₹95L</div>
+        </div>
+        <div class="ai-field">
+          <div class="ai-field-label">Possession</div>
+          <div class="ai-field-value">Ready preferred. Open to Dec 2025 delivery.</div>
+        </div>
+        <div class="ai-field">
+          <div class="ai-field-label">End Use</div>
+          <div class="ai-field-value">Self-use (works near Tidel Park)</div>
+        </div>
+        <div class="ai-field">
+          <div class="ai-field-label">Key Concern</div>
+          <div class="ai-field-value">Parking for 2 cars. School within 3km.</div>
+        </div>
+        <div class="ai-confidence">
+          <div class="ai-confidence-bar"><div class="ai-confidence-fill" style="width:84%"></div></div>
+          <div class="ai-confidence-label">84% profile complete</div>
+        </div>
+        <div style="margin-top:12px; font-size:12px; color:var(--ink-faint); font-style:italic">Missing: loan pre-approval status, decision timeline</div>
+      </div>
+    </div>
+
+    <div class="ai-matches-card">
+      <div class="ai-matches-header">
+        <div class="ai-matches-title">Project Matches for Rajesh</div>
+        <div style="font-size:12px; color:var(--ink-faint)">Updated just now</div>
+      </div>
+      <div class="ai-matches-body">
+
+        <div class="match-item">
+          <div class="match-item-header">
+            <div class="match-name">Sunrise Gardens, Perungudi</div>
+            <div class="match-score">
+              <div class="score-bar">
+                <div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot filled"></div>
+              </div>
+            </div>
+          </div>
+          <div class="match-why">Ready possession. 3BHK from ₹87L. Perungudi — 2km from Tidel Park. 2 covered parking included. Kendriya Vidyalaya 1.8km away.</div>
+        </div>
+
+        <div class="match-item">
+          <div class="match-item-header">
+            <div class="match-name">Green Valley, Sholinganallur</div>
+            <div class="match-score">
+              <div class="score-bar">
+                <div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot"></div><div class="score-dot"></div>
+              </div>
+            </div>
+          </div>
+          <div class="match-why">Dec 2025 delivery. 3BHK from ₹79L. ECR corridor — slightly further. Strong value but under construction.</div>
+        </div>
+
+        <div style="padding:14px; background:var(--accent-dim); border-radius:8px; border:1px solid rgba(27,75,255,0.15)">
+          <div style="font-size:12px; color:var(--accent); font-weight:600; margin-bottom:6px">AI explanation</div>
+          <div style="font-size:12px; color:var(--ink-mid); line-height:1.6">Sunrise Gardens ranked first because it satisfies all confirmed buyer requirements. Green Valley scores lower due to under-construction status despite being within budget.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Roadmap</div>
+    <h2 class="section-title">What gets built and when.</h2>
+    <p class="section-sub">PropIQ is built in phases. Each phase is complete and stable before the next begins.</p>
+  </div>
+
+  <div class="roadmap-timeline reveal">
+
+    <div class="roadmap-item">
+      <div class="roadmap-dot now"></div>
+      <div class="roadmap-phase now">Phase 1 — Building Now</div>
+      <div class="roadmap-title">Core Intelligence Layer</div>
+      <div style="font-size:14px; color:var(--ink-soft); line-height:1.6; max-width:560px">The foundation: automated lead capture from WhatsApp, AI buyer profiling, project knowledge ingestion, project-buyer matching and the agent dashboard.</div>
+      <div class="roadmap-features">
+        <div class="roadmap-chip">WhatsApp Lead Intake</div>
+        <div class="roadmap-chip">AI Buyer Profiles</div>
+        <div class="roadmap-chip">Project Knowledge</div>
+        <div class="roadmap-chip">AI Matching</div>
+        <div class="roadmap-chip">Agent Dashboard</div>
+        <div class="roadmap-chip">AI WhatsApp Chat</div>
+      </div>
+    </div>
+
+    <div class="roadmap-item">
+      <div class="roadmap-dot next"></div>
+      <div class="roadmap-phase next">Phase 2 — After Pilot</div>
+      <div class="roadmap-title">Scoring and Follow-up Engine</div>
+      <div style="font-size:14px; color:var(--ink-soft); line-height:1.6; max-width:560px">Buyer Intelligence Score, Buyer Intent Score, knowledge gap detection, AI conversation summaries and task management for agents.</div>
+      <div class="roadmap-features">
+        <div class="roadmap-chip">Intelligence Score</div>
+        <div class="roadmap-chip">Intent Score</div>
+        <div class="roadmap-chip">Gap Detection</div>
+        <div class="roadmap-chip">Conversation Summaries</div>
+        <div class="roadmap-chip">Tasks</div>
+        <div class="roadmap-chip">More Lead Sources</div>
+      </div>
+    </div>
+
+    <div class="roadmap-item">
+      <div class="roadmap-dot future"></div>
+      <div class="roadmap-phase future">Phase 3 — Growth</div>
+      <div class="roadmap-title">Agent Intelligence and Coaching</div>
+      <div style="font-size:14px; color:var(--ink-soft); line-height:1.6; max-width:560px">Agent Brief, AI coaching, dynamic buyer matching, recommendation explanations and buyer memory timeline. Turns PropIQ from a lead tool into a full sales intelligence platform.</div>
+      <div class="roadmap-features">
+        <div class="roadmap-chip">Agent Brief</div>
+        <div class="roadmap-chip">AI Coach</div>
+        <div class="roadmap-chip">Dynamic Matching</div>
+        <div class="roadmap-chip">Win/Loss Intel</div>
+        <div class="roadmap-chip">Buyer Memory</div>
+        <div class="roadmap-chip">AI Planner</div>
+      </div>
+    </div>
+
+    <div class="roadmap-item">
+      <div class="roadmap-dot future"></div>
+      <div class="roadmap-phase future">Phase 4 — Scale</div>
+      <div class="roadmap-title">Multi-Tenant Platform</div>
+      <div style="font-size:14px; color:var(--ink-soft); line-height:1.6; max-width:560px">Multi-workspace support so multiple CP firms run on a single PropIQ deployment. Full analytics, team permissions, billing and live inventory integrations.</div>
+      <div class="roadmap-features">
+        <div class="roadmap-chip">Multi-Workspace</div>
+        <div class="roadmap-chip">Team Permissions</div>
+        <div class="roadmap-chip">Advanced Analytics</div>
+        <div class="roadmap-chip">Live Inventory</div>
+        <div class="roadmap-chip">Builder Integrations</div>
+        <div class="roadmap-chip">AI Memory</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRINCIPLES -->
+<section id="principles">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Design Principles</div>
+    <h2 class="section-title">What PropIQ stands for.</h2>
+    <p class="section-sub">Every decision in PropIQ — every feature, every workflow, every AI behaviour — is guided by these principles.</p>
+  </div>
+
+  <div class="principles-grid reveal">
+
+    <div class="principle-card">
+      <div class="principle-num">01</div>
+      <div class="principle-text">AI assists agents. It does not replace them. The goal is to make every agent better, faster and more informed.</div>
+    </div>
+
+    <div class="principle-card">
+      <div class="principle-num">02</div>
+      <div class="principle-text">Every conversation should improve buyer intelligence. A chat is not just Q&A — it is new evidence about what the buyer actually wants.</div>
+    </div>
+
+    <div class="principle-card">
+      <div class="principle-num">03</div>
+      <div class="principle-text">Evidence is immutable. Conversations are the evidence. AI understanding may change. The conversation record never does.</div>
+    </div>
+
+    <div class="principle-card">
+      <div class="principle-num">04</div>
+      <div class="principle-text">Extract knowledge once. Reuse forever. AI should not repeatedly read the same brochure. Read once, remember always.</div>
+    </div>
+
+    <div class="principle-card">
+      <div class="principle-num">05</div>
+      <div class="principle-text">AI should explain every recommendation. Agents should always understand why a project was suggested — no black box answers.</div>
+    </div>
+
+    <div class="principle-card">
+      <div class="principle-num">06</div>
+      <div class="principle-text">AI should actively discover missing buyer information. Ask purposeful questions to fill profile gaps — not scripted, not random.</div>
+    </div>
+
+    <div class="principle-card">
+      <div class="principle-num">07</div>
+      <div class="principle-text">Intelligence evolves. Buyer understanding is refined with every conversation. Profiles grow smarter over time — never stale.</div>
+    </div>
+
+    <div class="principle-card">
+      <div class="principle-num">08</div>
+      <div class="principle-text">Automation should reduce work, not create it. Every automation must genuinely save time. If it creates new steps for agents, it is redesigned.</div>
+    </div>
+
+    <div class="principle-card">
+      <div class="principle-num">09</div>
+      <div class="principle-text">Explainability over complexity. If agents cannot understand AI, they will stop trusting it. Simplicity and transparency always win.</div>
+    </div>
+
+    <div class="principle-card">
+      <div class="principle-num">10</div>
+      <div class="principle-text">Every table has one responsibility. Clean data architecture means the system stays maintainable as it grows.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>PropIQ</strong> &nbsp;·&nbsp; AI Sales Intelligence for Real Estate Channel Partners &nbsp;·&nbsp; Built by <strong>RhythmsiQ</strong>
+</footer>
+
+<script>
+  // Tab switching for flows
+  function showTab(id) {
+    document.querySelectorAll('#how-it-works .tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('#how-it-works .tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Tab switching for capabilities
+  function showCapTab(id) {
+    document.querySelectorAll('#capabilities .tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('#capabilities .tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Hover glow on feature cards
+  function expandCard(card) {
+    card.style.transform = 'scale(1.01)';
+    setTimeout(() => { card.style.transform = ''; }, 200);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const top = section.offsetTop - 80;
+      if (window.scrollY >= top) current = section.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+    });
+  });
+
+  // Animate confidence bars on page load
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.querySelectorAll('.ai-confidence-fill').forEach(bar => {
+        const target = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => { bar.style.width = target; }, 300);
+      });
+    }, 800);
+  });
+</script>
+</body>
+</html>
